@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Pergantian Warna Paragraf</title>
+  </head>
+  <body>
+    <p class="paragraf">
+      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vitae magnam
+      numquam ratione amet sed dicta?
+    </p>
+    <p class="paragraf">
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Fugiat repellat,
+      earum ab laborum voluptates aspernatur.
+    </p>
+    <p class="paragraf">
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quasi aperiam
+      ipsum repellendus nobis iure cum?
+    </p>
+
+    <script>
+      // Mendapatkan semua elemen dengan class "paragraf"
+      var paragraf = document.getElementsByClassName("paragraf");
+
+      // Memastikan ada setidaknya 3 paragraf sebelum menjalankan loop
+      if (paragraf.length >= 3) {
+        // Menggunakan setInterval untuk menjalankan fungsi setiap 1000 ms (1 detik)
+        setInterval(function () {
+          // 1. Mengubah warna paragraf (Tepat pada 0ms, 1000ms, 2000ms, dst.)
+          paragraf[0].style.color = "red";
+          paragraf[1].style.color = "green";
+          paragraf[2].style.color = "blue";
+
+          // 2. Mengatur setTimeout untuk mengembalikan warna ke 'black' setelah 500ms (0.5 detik)
+          // Ini menciptakan efek "berkedip"
+          setTimeout(function () {
+            paragraf[0].style.color = "black";
+            paragraf[1].style.color = "black";
+            paragraf[2].style.color = "black";
+          }, 500); // Jeda 500 milidetik
+        }, 1000); // Fungsi dijalankan setiap 1000 milidetik
+      } else {
+        console.error(
+          "Harus ada setidaknya 3 elemen dengan class 'paragraf' di HTML."
+        );
+      }
+    </script>
+  </body>
+</html>
